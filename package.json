@@ -1,0 +1,16 @@
+{
+  "name": "bee-desktop-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local desktop dashboard for Bee CLI data and workflows.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@i-am-bee/beeai-sdk": "^0.0.22"
+  }
+}

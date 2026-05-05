@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bee Desktop Tool</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Bee Desktop Tool</h1>
+          <p>Local control surface for Bee CLI context, sync, and search.</p>
+        </div>
+        <button id="statusBtn" class="primary">Check Status</button>
+      </header>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Account</h2>
+          <div class="actions">
+            <button data-action="status">Status</button>
+            <button data-action="ping">Ping</button>
+            <button data-action="loginQr">Login QR</button>
+            <button data-action="me">Profile</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Context</h2>
+          <div class="actions">
+            <button data-action="today">Today</button>
+            <button data-action="now">Now</button>
+            <button data-action="facts">Facts</button>
+            <button data-action="todos">Todos</button>
+            <button data-action="conversations">Conversations</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Incremental</h2>
+          <label for="cursorInput">Cursor</label>
+          <input id="cursorInput" autocomplete="off" placeholder="optional cursor">
+          <button data-action="changed">Fetch Changes</button>
+        </article>
+
+        <article class="panel">
+          <h2>Search</h2>
+          <label for="queryInput">Query</label>
+          <input id="queryInput" autocomplete="off" placeholder="project roadmap">
+          <div class="row">
+            <label class="check"><input id="neuralInput" type="checkbox"> Neural</label>
+            <input id="limitInput" type="number" min="1" max="50" value="10" aria-label="limit">
+          </div>
+          <button data-action="search">Search</button>
+        </article>
+
+        <article class="panel wide">
+          <h2>Sync</h2>
+          <div class="sync-row">
+            <input id="outputInput" autocomplete="off" value="/home/tyler/Projects/bee-desktop-tool/bee-sync">
+            <select id="onlyInput" aria-label="sync target">
+              <option value="">All</option>
+              <option value="facts">Facts</option>
+              <option value="todos">Todos</option>
+              <option value="conversations">Conversations</option>
+              <option value="daily">Daily</option>
+            </select>
+            <button data-action="sync">Sync</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="output-panel">
+        <div class="output-head">
+          <h2>Output</h2>
+          <button id="clearBtn">Clear</button>
+        </div>
+        <pre id="output">Ready.</pre>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
